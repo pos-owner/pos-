@@ -6,7 +6,7 @@
 // Every binding and setting is explained in docs/configuration.md.
 {
   "$schema": "node_modules/wrangler/config-schema.json",
-  "name": "pos",
+  "name": "pos-rent",
   "main": "worker/index.ts",
   "compatibility_date": "2026-11-01",
   "compatibility_flags": ["nodejs_compat"],
@@ -36,7 +36,7 @@
   "d1_databases": [
     {
       "binding": "DB",
-      "database_name": "pos",
+      "database_name": "pos-rent",
       "database_id": "00000000-0000-0000-0000-000000000000",
       "migrations_dir": "migrations",
       "migrations_table": "d1_migrations"
@@ -52,8 +52,8 @@
   // max_batch_size 1: on the Workers Free plan one invocation may make at most 50 D1 queries, and one workspace's
   // daily run uses a good share of that. One workspace per invocation keeps every run inside the free limits.
   "queues": {
-    "producers": [{ "binding": "DAILY_QUEUE", "queue": "pos-daily" }],
-    "consumers": [{ "queue": "pos-daily", "max_batch_size": 1, "max_batch_timeout": 5, "max_retries": 5 }]
+    "producers": [{ "binding": "DAILY_QUEUE", "queue": "pos-rent-daily" }],
+    "consumers": [{ "queue": "pos-rent-daily", "max_batch_size": 1, "max_batch_timeout": 5, "max_retries": 5 }]
   },
 
   // 00:30 UTC = 06:00 IST.
